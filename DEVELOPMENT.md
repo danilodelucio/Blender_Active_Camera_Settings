@@ -19,8 +19,11 @@
   - camera changed -> load what the new camera stored, then store what it lacks;
   - same camera -> store the scene settings into it.
 - Called from: message bus (UI edits of the watched properties and `Scene.camera`),
-  `depsgraph_update_post`, `frame_change_post`, `save_pre`. Paused between `render_init` and
-  `render_complete` / `render_cancel`.
+  `depsgraph_update_post`, `frame_change_post`, `save_pre`, and once at `render_init` (farms / command
+  line set `scene.camera` right before rendering with no update in between). Paused from `render_init`
+  until `render_complete` / `render_cancel`.
+- `render_init` is too late for the frame range of an animation render (`-a` decides its frames before):
+  scripts should call `view_layer.update()` after switching the camera (README, "Render farms").
 - `frame_change_post` runs **before** Blender applies the marker camera, so on frame changes
   `core.marker_camera()` finds the camera the markers are about to make active (same rule as Blender).
 - With camera markers, the frame range group is skipped (neither loaded nor saved).

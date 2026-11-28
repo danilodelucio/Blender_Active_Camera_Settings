@@ -134,4 +134,25 @@ scene.camera = local
 tick()
 check("local camera unaffected by linked edits", state() == (1000, 500, 12, 5, 6))
 
+# Farm / command line: a script switches the camera right before rendering,
+# with no update in between. The render must still use that camera's settings.
+bpy.ops.wm.read_homefile(use_empty=True)
+scene = bpy.context.scene
+scene.render.engine = "BLENDER_WORKBENCH"
+scene.render.resolution_percentage = 10
+fa, fb = new_cam("FarmA"), new_cam("FarmB")
+scene.camera = fb
+tick()
+setup((1000, 500), 30, (1, 2))
+scene.camera = fa
+tick()
+setup((1920, 1080), 24, (1, 5))
+scene.camera = fb  # no tick(): like a farm script
+out = os.path.join(work, "farm.png")
+scene.render.filepath = out
+scene.render.image_settings.file_format = "PNG"
+bpy.ops.render.render(write_still=True)
+img = bpy.data.images.load(out)
+check("render right after a camera switch uses its resolution", tuple(img.size) == (100, 50))
+
 print("RESULT", "OK" if not fails else "FAILED: " + ", ".join(fails))

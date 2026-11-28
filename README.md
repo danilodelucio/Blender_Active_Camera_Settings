@@ -46,6 +46,18 @@ Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick wha
 - **Linked cameras** (from another `.blend` file) can't be written, so they only **load** what they already store. The label shows them as _linked, read only_.
 - Everything is stored inside each camera, in the `.blend` file. It's still there after you restart Blender, and it travels with the file.
 
+# 🖥️ Render farms & command line
+The settings live inside each camera, so the computer that renders needs **Active Camera Settings** installed to switch them.
+
+- **Add-on installed on the farm** (or your terminal): pick any camera and the render uses its own resolution, pixel aspect and frame rate.
+- **Add-on not installed:** Blender renders with the settings of the camera that was active when you saved the file. So before sending, make the camera you want to render the **Active Camera** and save (one file per camera if you need several).
+
+When rendering from the terminal with a script that picks the camera, add `bpy.context.view_layer.update()` right after it, so the **frame range** follows too (the resolution and frame rate follow either way):
+
+```
+blender -b shot.blend --python-expr "import bpy; bpy.context.scene.camera = bpy.data.objects['Camera_CloseUp']; bpy.context.view_layer.update()" -a
+```
+
 # 🧡 Blender Compatibility
 - **Active Camera Settings** was developed in **Blender 5.3** and works with **Blender 4.2 or newer**.
 

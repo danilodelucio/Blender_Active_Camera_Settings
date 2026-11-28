@@ -65,7 +65,11 @@ def _on_load(*_args):
 
 
 @persistent
-def _on_render_start(*_args):
+def _on_render_start(scene, *_args):
+    # Renders started from a script or the command line (render farms) can set
+    # scene.camera right before rendering, with no update in between: sync once
+    # here so the render uses that camera's settings, then pause until it ends.
+    _sync(scene)
     core.set_rendering(True)
 
 
