@@ -5,3 +5,4 @@ __pycache__/
 lab/
 dist/
 docs/
+tests/

@@ -8,7 +8,7 @@
 | `preferences.py` | add-on preferences: which settings each camera stores |
 | `ui.py` | "Saving to: <camera>" label at the top of Output > Format, marker note in Output > Frame Range |
 | `build.sh` | validate + build with `blender --command extension build` (`dist/Active-Camera-Settings-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
-| `tests/run.sh` | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
+| `tests/run.sh` (local only, git-ignored) | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
 
 ## How the sync works
 - Every object can store a copy of the scene settings: `Object.active_camera_settings` (a PropertyGroup with a
