@@ -9,5 +9,5 @@ T=~/dl-pipeline/local/acam-test
 rm -rf "$T" && mkdir -p "$T"
 E=(--env=BLENDER_USER_CONFIG="$T/config" --env=BLENDER_USER_EXTENSIONS="$T/ext" --env=BLENDER_USER_SCRIPTS="$T/scripts")
 bl() { flatpak run "${E[@]}" --command=blender org.blender.Blender -b "$@"; }
-bl --factory-startup --command extension install-file -r user_default --enable "$PWD/dist/Active-Camera-$version.zip"
+bl --factory-startup --command extension install-file -r user_default --enable "$PWD/dist/Active-Camera-Settings-$version.zip"
 bl --python "$PWD/tests/check.py" -- "$T/work" 2>&1 | grep -E "^(PASS|FAIL|RESULT)|Error|Traceback"

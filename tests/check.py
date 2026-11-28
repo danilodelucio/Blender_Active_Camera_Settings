@@ -1,4 +1,4 @@
-# Headless check of Active Camera, run by tests/run.sh inside a throwaway
+# Headless check of Active Camera Settings, run by tests/run.sh inside a throwaway
 # Blender profile with the built zip installed:
 #   blender -b --factory-startup --python tests/check.py -- <work dir>
 import os
@@ -42,7 +42,7 @@ def setup(res, fps, rng):
     tick()
 
 
-check("add-on registered", hasattr(bpy.types.Object, "active_camera"))
+check("add-on registered", hasattr(bpy.types.Object, "active_camera_settings"))
 bpy.ops.wm.read_homefile(use_empty=True)
 scene = bpy.context.scene
 
@@ -50,7 +50,7 @@ a, b = new_cam("CamA"), new_cam("CamB")
 scene.camera = a
 tick()
 setup((1920, 1080), 24, (1, 100))
-check("A stored its values", a.active_camera.has_resolution and tuple(a.active_camera.resolution) == (1920, 1080))
+check("A stored its values", a.active_camera_settings.has_resolution and tuple(a.active_camera_settings.resolution) == (1920, 1080))
 
 scene.camera = b
 tick()
@@ -87,7 +87,7 @@ bpy.ops.wm.save_as_mainfile(filepath=path)
 bpy.ops.wm.open_mainfile(filepath=path)
 scene = bpy.context.scene
 a, b = bpy.data.objects["CamA"], bpy.data.objects["CamB"]
-check("stored values survive reload", tuple(a.active_camera.resolution) == (2048, 858))
+check("stored values survive reload", tuple(a.active_camera_settings.resolution) == (2048, 858))
 scene.camera = a
 tick()
 check("switch after reload loads A", state() == (2048, 858, 25, 200, 300))
@@ -129,7 +129,7 @@ tick()
 check("linked camera loads its values", state() == (3840, 1600, 48, 1, 10))
 scene.render.resolution_x = 640
 tick()
-check("linked camera is not written", tuple(linked.active_camera.resolution) == (3840, 1600))
+check("linked camera is not written", tuple(linked.active_camera_settings.resolution) == (3840, 1600))
 scene.camera = local
 tick()
 check("local camera unaffected by linked edits", state() == (1000, 500, 12, 5, 6))

@@ -1,4 +1,4 @@
-# Active Camera
+# Active Camera Settings
 ### Your camera settings, stored in each camera
 
 <!-- Cover image -->
@@ -14,7 +14,7 @@
 <!-- GIF: switching cameras -->
 
 # 🎥 How it works
-Blender keeps the resolution, frame rate and frame range in the **Scene**, so every camera shares them. **Active Camera** gives each camera its own:
+Blender keeps the resolution, frame rate and frame range in the **Scene**, so every camera shares them. **Active Camera Settings** gives each camera its own:
 
 - Pick a camera in _Scene → Active Camera_;
 - Set the resolution, frame rate and frame range in the **Output** tab, as usual;
@@ -30,7 +30,7 @@ At the top of _Output → Format_, a small label shows the camera your settings 
 <!-- Screenshot: Saving to: Camera -->
 
 # ⚙️ Choose what each camera stores
-Go to _Edit → Preferences → Add-ons → Active Camera_ and tick what you want per camera:
+Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick what you want per camera:
 
 - **Resolution** (X and Y)
 - **Resolution %** (off by default: it's usually a quick preview setting)
@@ -47,14 +47,14 @@ Go to _Edit → Preferences → Add-ons → Active Camera_ and tick what you wan
 - Everything is stored inside each camera, in the `.blend` file. It's still there after you restart Blender, and it travels with the file.
 
 # 🧡 Blender Compatibility
-- **Active Camera** was developed in **Blender 5.3** and works with **Blender 4.2 or newer**.
+- **Active Camera Settings** was developed in **Blender 5.3** and works with **Blender 4.2 or newer**.
 
 # 📥 Download & Install
 <!-- Get Extensions instructions once it's published -->
 
 # 📜 License
 
-**Active Camera** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself), and you can use it for personal **and commercial** projects, at no cost.
+**Active Camera Settings** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself), and you can use it for personal **and commercial** projects, at no cost.
 
 # ☕ Support me!
 

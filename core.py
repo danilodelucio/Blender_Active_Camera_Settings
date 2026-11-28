@@ -1,12 +1,12 @@
 # Per-camera storage and the sync between the scene and its active camera.
 #
-# Each object keeps its own copy of the scene settings (Object.active_camera).
+# Each object keeps its own copy of the scene settings (Object.active_camera_settings).
 # sync() runs whenever something may have changed (property edits, depsgraph
 # updates, frame changes, before saving):
 #   * the active camera changed -> load what the new camera stored into the
 #     scene (settings it has never stored are taken from the scene instead);
 #   * same camera as before      -> save the scene settings into it.
-# The camera seen last is kept on the scene (Scene.active_camera_last), so the
+# The camera seen last is kept on the scene (Scene.active_camera_settings_last), so the
 # state survives undo, save and reload together with the data.
 #
 # Two exceptions:
@@ -127,7 +127,7 @@ def active_groups(scene, enabled):
 
 
 def _load(scene, cam, groups):
-    store = cam.active_camera
+    store = cam.active_camera_settings
     for g in groups:
         if getattr(store, "has_" + g):
             values = tuple(getattr(store, g))
@@ -136,7 +136,7 @@ def _load(scene, cam, groups):
 
 
 def _save(scene, cam, groups):
-    store = cam.active_camera
+    store = cam.active_camera_settings
     for g in groups:
         values = _read(scene, g)
         if getattr(store, "has_" + g) and _same(tuple(getattr(store, g))[:len(values)], values):
@@ -163,8 +163,8 @@ def sync(scene, enabled, frame_change=False):
             cam = marker_camera(scene) or cam
         groups = active_groups(scene, enabled)
         key = cam.name_full if cam is not None else ""
-        if scene.active_camera_last != key:
-            scene.active_camera_last = key
+        if scene.active_camera_settings_last != key:
+            scene.active_camera_settings_last = key
             if cam is not None:
                 _load(scene, cam, groups)
         if cam is not None and not is_linked(cam):
@@ -179,13 +179,13 @@ def set_rendering(state):
 
 
 def register_props():
-    bpy.types.Object.active_camera = bpy.props.PointerProperty(type=ACAM_CameraSettings)
-    bpy.types.Scene.active_camera_last = bpy.props.StringProperty(options={"HIDDEN"})
+    bpy.types.Object.active_camera_settings = bpy.props.PointerProperty(type=ACAM_CameraSettings)
+    bpy.types.Scene.active_camera_settings_last = bpy.props.StringProperty(options={"HIDDEN"})
 
 
 def unregister_props():
-    del bpy.types.Scene.active_camera_last
-    del bpy.types.Object.active_camera
+    del bpy.types.Scene.active_camera_settings_last
+    del bpy.types.Object.active_camera_settings
 
 
 classes = (ACAM_CameraSettings,)
