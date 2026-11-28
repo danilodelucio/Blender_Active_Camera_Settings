@@ -1,4 +1,4 @@
-# Blender Active Camera Settings
+# Active Camera Settings
 # Resolution, frame rate and frame range stored per camera: the scene settings
 # follow the Active Camera.
 # Author: Danilo de Lucio (danilodelucio.com)

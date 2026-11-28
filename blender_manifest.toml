@@ -2,14 +2,14 @@ schema_version = "1.0.0"
 
 id = "active_camera_settings"
 version = "0.1.0"
-name = "Blender Active Camera Settings"
+name = "Active Camera Settings"
 tagline = "Resolution, frame rate and frame range stored per camera"
 maintainer = "Danilo de Lucio"
 type = "add-on"
 
 # Shown on extensions.blender.org: must be reachable by reviewers and users
 # (the repo has to be public before submitting).
-website = "https://github.com/danilodelucio/Blender-Active-Camera-Settings"
+website = "https://github.com/danilodelucio/Blender_Active_Camera_Settings"
 tags = ["Camera", "Render", "Scene"]
 
 blender_version_min = "4.2.0"
