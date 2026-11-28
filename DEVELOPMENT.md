@@ -1,4 +1,4 @@
-# Active Camera Settings - development notes
+# Blender Active Camera Settings - development notes
 
 ## Files
 | File | What |
@@ -7,7 +7,7 @@
 | `core.py` | per-camera storage (`Object.active_camera_settings`), `sync()` and the marker / linked rules |
 | `preferences.py` | add-on preferences: which settings each camera stores |
 | `ui.py` | "Saving to: <camera>" label at the top of Output > Format, marker note in Output > Frame Range |
-| `build.sh` | validate + build with `blender --command extension build` (`dist/Active-Camera-Settings-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
+| `build.sh` | validate + build with `blender --command extension build` (`dist/Blender-Active-Camera-Settings-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
 | `tests/run.sh` (local only, git-ignored) | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
 
 ## How the sync works
@@ -32,6 +32,6 @@
 ## Publishing on extensions.blender.org
 Same steps as B-PASS:
 1. Bump `version` in `blender_manifest.toml` (every upload needs a new one).
-2. `bash tests/run.sh` (all PASS), then `bash build.sh --zip` -> `dist/Active-Camera-Settings-<version>.zip`.
+2. `bash tests/run.sh` (all PASS), then `bash build.sh --zip` -> `dist/Blender-Active-Camera-Settings-<version>.zip`.
 3. The GitHub repo must be **public** (`website` in the manifest).
 4. <https://extensions.blender.org/submit/>: zip, description, 256x256 icon, featured image 1920x1080, previews.

@@ -1,4 +1,4 @@
-# The only thing Active Camera Settings adds to the Properties editor: a label at the
+# The only thing Blender Active Camera Settings adds to the Properties editor: a label at the
 # top of Output > Format saying which camera the settings go to, plus a note in
 # Output > Frame Range while cameras are bound to timeline markers.
 
@@ -13,7 +13,7 @@ def draw_format(self, context):
     cam = scene.camera
     row = self.layout.row()
     if cam is None:
-        row.label(text="Active Camera Settings: no camera in the scene", icon="ERROR")
+        row.label(text="Blender Active Camera Settings: no camera in the scene", icon="ERROR")
     elif is_linked(cam):
         row.label(text=f"Loading from: {cam.name} (linked, read only)", icon="LINKED")
     else:

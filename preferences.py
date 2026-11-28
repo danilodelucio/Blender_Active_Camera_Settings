@@ -1,4 +1,4 @@
-# Add-on preferences (Edit > Preferences > Add-ons > Active Camera Settings): which
+# Add-on preferences (Edit > Preferences > Add-ons > Blender Active Camera Settings): which
 # settings every camera stores, set once. Nothing else to configure: the
 # Properties editor only gets a small label (see ui.py).
 
@@ -6,7 +6,7 @@ import bpy
 
 from .core import GROUPS, GROUP_IDS
 
-GITHUB_URL = "https://github.com/danilodelucio/Active-Camera-Settings"
+GITHUB_URL = "https://github.com/danilodelucio/Blender-Active-Camera-Settings"
 
 
 def get_prefs(context=None):
@@ -53,7 +53,7 @@ def _draw(self, context):
     col.label(text="Everything is saved in the .blend file, inside each camera.")
 
     row = layout.row()
-    row.operator("wm.url_open", text="Active Camera Settings on GitHub", icon="URL").url = GITHUB_URL
+    row.operator("wm.url_open", text="Blender Active Camera Settings on GitHub", icon="URL").url = GITHUB_URL
 
 
 ACAM_Preferences = type("ACAM_Preferences", (bpy.types.AddonPreferences,), {
