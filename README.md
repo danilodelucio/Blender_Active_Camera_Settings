@@ -1,0 +1,70 @@
+# Active Camera
+### Your camera settings, stored in each camera
+
+<!-- Cover image -->
+
+<br>✅ Resolution, frame rate and frame range stored **per camera**;
+<br>✅ Switch the **Active Camera** and the scene settings follow;
+<br>✅ Nothing to click: changes are saved into the active camera as you make them;
+<br>✅ Set up once in the Preferences, no extra panels;
+<br>✅ Works with cameras bound to timeline markers;
+<br>✅ Saved in your `.blend` file;
+<br>✅ Free and open source, for personal **and commercial** work.
+
+<!-- GIF: switching cameras -->
+
+# 🎥 How it works
+Blender keeps the resolution, frame rate and frame range in the **Scene**, so every camera shares them. **Active Camera** gives each camera its own:
+
+- Pick a camera in _Scene → Active Camera_;
+- Set the resolution, frame rate and frame range in the **Output** tab, as usual;
+- Pick another camera and set its own values.
+
+That's it! Switching back to a camera brings its settings back.
+
+A camera that has never stored anything simply keeps the current settings and starts from there.
+
+# 📷 Always know where your settings go
+At the top of _Output → Format_, a small label shows the camera your settings are being saved to:
+
+<!-- Screenshot: Saving to: Camera -->
+
+# ⚙️ Choose what each camera stores
+Go to _Edit → Preferences → Add-ons → Active Camera_ and tick what you want per camera:
+
+- **Resolution** (X and Y)
+- **Resolution %** (off by default: it's usually a quick preview setting)
+- **Pixel Aspect**
+- **Frame Rate**
+- **Frame Range**
+- **Frame Step** (off by default)
+
+<!-- Screenshot: Preferences -->
+
+# 💡 Good to know
+- **Cameras bound to timeline markers:** when the markers switch the camera, the resolution and frame rate follow, but the **frame range stays a scene setting** (it would be odd for the timeline to jump while it plays). The Frame Range panel shows a note when this applies.
+- **Linked cameras** (from another `.blend` file) can't be written, so they only **load** what they already store. The label shows them as _linked, read only_.
+- Everything is stored inside each camera, in the `.blend` file. It's still there after you restart Blender, and it travels with the file.
+
+# 🧡 Blender Compatibility
+- **Active Camera** was developed in **Blender 5.3** and works with **Blender 4.2 or newer**.
+
+# 📥 Download & Install
+<!-- Get Extensions instructions once it's published -->
+
+# 📜 License
+
+**Active Camera** is free and open source, released under the [GNU GPL v3](LICENSE) (the same license as Blender itself), and you can use it for personal **and commercial** projects, at no cost.
+
+# ☕ Support me!
+
+![Supporters Page](https://danilodelucio.com/wp-content/uploads/2025/12/supporter-badges.jpg)
+
+## Enjoying this tool?
+Support me with a coffee on my [Supporters](https://www.danilodelucio.com/supporters) page — get a badge and join the wall of supporters! 😎
+
+You can also ⭐ _star this repository_ ⭐ — it helps a lot with visibility and motivates me to keep developing tools for VFX.
+
+Sharing this project or sending me a positive message would help me in the same way.
+
+# Cheers! 🥂

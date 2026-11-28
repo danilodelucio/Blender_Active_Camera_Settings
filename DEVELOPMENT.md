@@ -1,0 +1,34 @@
+# Active Camera - development notes
+
+## Files
+| File | What |
+|---|---|
+| `__init__.py` | registration, app handlers, message bus subscriptions |
+| `core.py` | per-camera storage (`Object.active_camera`), `sync()` and the marker / linked rules |
+| `preferences.py` | add-on preferences: which settings each camera stores |
+| `ui.py` | "Saving to: <camera>" label at the top of Output > Format, marker note in Output > Frame Range |
+| `build.sh` | validate + build with `blender --command extension build` (`dist/Active-Camera-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
+| `tests/run.sh` | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
+
+## How the sync works
+- Every object can store a copy of the scene settings: `Object.active_camera` (a PropertyGroup with a
+  `has_<group>` flag and a 2-float value per group; groups are listed in `core.GROUPS`).
+- `Scene.active_camera_last` holds the name of the camera seen last, so the state lives in the data
+  (survives undo, save and reload).
+- `core.sync(scene, groups)` is idempotent and only writes what differs:
+  - camera changed -> load what the new camera stored, then store what it lacks;
+  - same camera -> store the scene settings into it.
+- Called from: message bus (UI edits of the watched properties and `Scene.camera`),
+  `depsgraph_update_post`, `frame_change_post`, `save_pre`. Paused between `render_init` and
+  `render_complete` / `render_cancel`.
+- `frame_change_post` runs **before** Blender applies the marker camera, so on frame changes
+  `core.marker_camera()` finds the camera the markers are about to make active (same rule as Blender).
+- With camera markers, the frame range group is skipped (neither loaded nor saved).
+- Linked objects (`library` or `override_library`) are load-only.
+
+## Publishing on extensions.blender.org
+Same steps as B-PASS:
+1. Bump `version` in `blender_manifest.toml` (every upload needs a new one).
+2. `bash tests/run.sh` (all PASS), then `bash build.sh --zip` -> `dist/Active-Camera-<version>.zip`.
+3. The GitHub repo must be **public** (`website` in the manifest).
+4. <https://extensions.blender.org/submit/>: zip, description, 256x256 icon, featured image 1920x1080, previews.
