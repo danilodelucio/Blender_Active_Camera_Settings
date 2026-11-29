@@ -1,6 +1,6 @@
 # What Active Camera Settings adds to the Properties editor:
-#   * a header-less panel at the top of the Output tab (above Format) saying
-#     which camera the settings go to, with a small icon that opens the add-on
+#   * a header-less panel at the top of the Output tab (above Format), a dark
+#     box saying which camera the settings go to, with a small icon that opens the add-on
 #     preferences;
 #   * a note in Output > Frame Range while cameras are bound to timeline markers.
 
@@ -20,7 +20,7 @@ class ACAM_PT_active_camera(bpy.types.Panel):
 
     def draw(self, context):
         cam = context.scene.camera
-        row = self.layout.row(align=True)
+        row = self.layout.box().row(align=True)  # dark box: easy to spot
         if cam is None:
             row.label(text="No active camera", icon="ERROR")
         elif is_linked(cam):

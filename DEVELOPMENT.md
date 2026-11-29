@@ -7,7 +7,7 @@
 | `core.py` | per-camera storage (`Object.active_camera_settings`), `sync()` and the marker / linked rules |
 | `snapshot.py` | generic copy of the Output panel (RenderSettings path options + ImageFormatSettings + FFmpegSettings, read from RNA) to / from JSON |
 | `preferences.py` | add-on preferences: which settings each camera stores |
-| `ui.py` | header-less panel at the top of the Output tab ("Saving to: <camera>" + icon opening the prefs), marker note in Output > Frame Range |
+| `ui.py` | header-less panel at the top of the Output tab (dark box: "Saving to: <camera>" + icon opening the prefs), marker note in Output > Frame Range |
 | `build.sh` | validate + build with `blender --command extension build` (`dist/Blender_Active_Camera_Settings-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
 | `tests/run.sh` (local only, git-ignored) | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
 
