@@ -127,12 +127,16 @@ def active_groups(scene, enabled):
 
 
 def _load(scene, cam, groups):
+    """Load what the camera stored; returns the groups that changed the scene."""
     store = cam.active_camera_settings
+    changed = []
     for g in groups:
         if getattr(store, "has_" + g):
             values = tuple(getattr(store, g))
             if not _same(values[:len(_read(scene, g))], _read(scene, g)):
                 _write(scene, g, values)
+                changed.append(g)
+    return changed
 
 
 def _save(scene, cam, groups):
@@ -152,11 +156,13 @@ _busy = False
 def sync(scene, enabled, frame_change=False):
     """Bring the scene and its active camera in line (see the top of the file).
     Safe to call any number of times: it only writes what differs.
-    On frame changes, the camera the markers are about to make active wins."""
+    On frame changes, the camera the markers are about to make active wins.
+    Returns the groups a camera switch changed in the scene (else empty)."""
     global _busy
     if _busy or _rendering or scene is None:
-        return
+        return []
     _busy = True
+    changed = []
     try:
         cam = scene.camera
         if frame_change:
@@ -166,11 +172,12 @@ def sync(scene, enabled, frame_change=False):
         if scene.active_camera_settings_last != key:
             scene.active_camera_settings_last = key
             if cam is not None:
-                _load(scene, cam, groups)
+                changed = _load(scene, cam, groups)
         if cam is not None and not is_linked(cam):
             _save(scene, cam, groups)  # fills what the camera has never stored
     finally:
         _busy = False
+    return changed
 
 
 def set_rendering(state):

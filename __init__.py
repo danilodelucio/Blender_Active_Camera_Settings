@@ -9,7 +9,7 @@ from bpy.app.handlers import persistent
 
 from . import core, preferences, ui
 
-_classes = (*core.classes, *preferences.classes)
+_classes = (*core.classes, *preferences.classes, *ui.classes)
 
 # Properties edited in the UI that should reach the camera right away
 # (the depsgraph / frame handlers below catch everything else).
@@ -30,7 +30,29 @@ _owner = object()
 
 
 def _sync(scene, frame_change=False):
-    core.sync(scene, preferences.enabled_groups(), frame_change)
+    changed = core.sync(scene, preferences.enabled_groups(), frame_change)
+    if "frame_range" in changed and not bpy.app.background:
+        # Like pressing Home in the Timeline, after the handler returns
+        # (running operators inside app handlers is not safe).
+        bpy.app.timers.register(_fit_timelines, first_interval=0.0)
+
+
+def _fit_timelines():
+    """Frame the scene range in every open Timeline."""
+    wm = bpy.context.window_manager
+    for window in wm.windows if wm else ():
+        for area in window.screen.areas:
+            if area.ui_type != "TIMELINE":
+                continue
+            region = next((r for r in area.regions if r.type == "WINDOW"), None)
+            if region is None:
+                continue
+            try:
+                with bpy.context.temp_override(window=window, area=area, region=region):
+                    bpy.ops.action.view_all()
+            except RuntimeError:
+                pass  # this area can't be framed right now: skip it
+    return None  # run once
 
 
 def _on_property_change(*_args):

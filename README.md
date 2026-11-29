@@ -20,12 +20,12 @@ Blender keeps the resolution, frame rate and frame range in the **Scene**, so ev
 - Set the resolution, frame rate and frame range in the **Output** tab, as usual;
 - Pick another camera and set its own values.
 
-That's it! Switching back to a camera brings its settings back.
+That's it! Switching back to a camera brings its settings back, and the **Timeline** frames the new range for you (just like pressing `Home`).
 
 A camera that has never stored anything simply keeps the current settings and starts from there.
 
 # 📷 Always know where your settings go
-At the top of _Output → Format_, a small label shows the camera your settings are being saved to:
+At the top of the **Output** tab, above _Format_, a small label shows the camera your settings are being saved to. The little ⚙️ icon next to it opens the add-on preferences.
 
 <!-- Screenshot: Saving to: Camera -->
 

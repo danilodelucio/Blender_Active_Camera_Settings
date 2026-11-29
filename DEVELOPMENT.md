@@ -6,7 +6,7 @@
 | `__init__.py` | registration, app handlers, message bus subscriptions |
 | `core.py` | per-camera storage (`Object.active_camera_settings`), `sync()` and the marker / linked rules |
 | `preferences.py` | add-on preferences: which settings each camera stores |
-| `ui.py` | "Saving to: <camera>" label at the top of Output > Format, marker note in Output > Frame Range |
+| `ui.py` | header-less panel at the top of the Output tab ("Saving to: <camera>" + icon opening the prefs), marker note in Output > Frame Range |
 | `build.sh` | validate + build with `blender --command extension build` (`dist/Blender_Active_Camera_Settings-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
 | `tests/run.sh` (local only, git-ignored) | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
 
@@ -28,6 +28,8 @@
   `core.marker_camera()` finds the camera the markers are about to make active (same rule as Blender).
 - With camera markers, the frame range group is skipped (neither loaded nor saved).
 - Linked objects (`library` or `override_library`) are load-only.
+- When a camera switch changes the frame range, every open Timeline is framed (`action.view_all`, like Home),
+  from a one-shot timer: operators are not safe inside app handlers.
 
 ## Publishing on extensions.blender.org
 Same steps as B-PASS:

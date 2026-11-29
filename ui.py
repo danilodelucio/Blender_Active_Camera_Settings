@@ -1,6 +1,8 @@
-# The only thing Active Camera Settings adds to the Properties editor: a label at the
-# top of Output > Format saying which camera the settings go to, plus a note in
-# Output > Frame Range while cameras are bound to timeline markers.
+# What Active Camera Settings adds to the Properties editor:
+#   * a header-less panel at the top of the Output tab (above Format) saying
+#     which camera the settings go to, with a small icon that opens the add-on
+#     preferences;
+#   * a note in Output > Frame Range while cameras are bound to timeline markers.
 
 import bpy
 
@@ -8,16 +10,25 @@ from .core import is_linked, uses_camera_markers
 from .preferences import enabled_groups
 
 
-def draw_format(self, context):
-    scene = context.scene
-    cam = scene.camera
-    row = self.layout.row()
-    if cam is None:
-        row.label(text="Active Camera Settings: no camera in the scene", icon="ERROR")
-    elif is_linked(cam):
-        row.label(text=f"Loading from: {cam.name} (linked, read only)", icon="LINKED")
-    else:
-        row.label(text=f"Saving to: {cam.name}", icon="CAMERA_DATA")
+class ACAM_PT_active_camera(bpy.types.Panel):
+    bl_label = "Active Camera Settings"
+    bl_space_type = "PROPERTIES"
+    bl_region_type = "WINDOW"
+    bl_context = "output"
+    bl_options = {"HIDE_HEADER"}
+    bl_order = -1  # above Format
+
+    def draw(self, context):
+        cam = context.scene.camera
+        row = self.layout.row(align=True)
+        if cam is None:
+            row.label(text="No active camera", icon="ERROR")
+        elif is_linked(cam):
+            row.label(text=f"Loading from: {cam.name} (linked, read only)", icon="LINKED")
+        else:
+            row.label(text=f"Saving to: {cam.name}", icon="CAMERA_DATA")
+        op = row.operator("preferences.addon_show", text="", icon="PREFERENCES", emboss=False)
+        op.module = __package__
 
 
 def draw_frame_range(self, context):
@@ -26,18 +37,16 @@ def draw_frame_range(self, context):
         self.layout.label(text="Cameras bound to markers: frame range stays on the scene", icon="MARKER_HLT")
 
 
-_hooks = (("RENDER_PT_format", draw_format), ("RENDER_PT_frame_range", draw_frame_range))
+classes = (ACAM_PT_active_camera,)
 
 
 def register():
-    for name, fn in _hooks:
-        panel = getattr(bpy.types, name, None)
-        if panel is not None:
-            panel.prepend(fn)
+    panel = getattr(bpy.types, "RENDER_PT_frame_range", None)
+    if panel is not None:
+        panel.prepend(draw_frame_range)
 
 
 def unregister():
-    for name, fn in _hooks:
-        panel = getattr(bpy.types, name, None)
-        if panel is not None:
-            panel.remove(fn)
+    panel = getattr(bpy.types, "RENDER_PT_frame_range", None)
+    if panel is not None:
+        panel.remove(draw_frame_range)
