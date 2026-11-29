@@ -25,11 +25,13 @@ That's it! Switching back to a camera brings its settings back, and the **Timeli
 A camera that has never stored anything simply keeps the current settings and starts from there.
 
 # 📷 Always know where your settings go
+
 At the top of the **Output** tab, above _Format_, a small dark box shows the camera your settings are being saved to. It's the same **Camera** field as in the Scene tab, so you can switch cameras right there. The little ⚙️ icon next to it opens the add-on preferences.
 
-<!-- Screenshot: Active Camera: Camera -->
+<img width="388" height="438" alt="image" src="https://github.com/user-attachments/assets/b9a37361-4dd0-40e8-9885-68215bffa449" />
 
 # ⚙️ Choose what each camera stores
+
 Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick what you want per camera:
 
 - **Resolution** (X and Y)
@@ -40,7 +42,9 @@ Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick wha
 - **Frame Step**
 - **Output**: everything in the Output panel (its on/off checkbox, output path, file format, color depth, compression, video encoding, color management...)
 
-Everything is on by default: untick what you'd rather keep as a scene setting.
+<img width="898" height="421" alt="image" src="https://github.com/user-attachments/assets/b27ad149-b519-4c4b-b48b-71cbc7dd5d9b" /><br>
+
+> _Everything is on by default: untick what you'd rather keep as a scene setting._
 
 <!-- Screenshot: Preferences -->
 
