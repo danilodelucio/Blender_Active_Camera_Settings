@@ -27,7 +27,9 @@ A camera that has never stored anything simply keeps the current settings and st
 # 📷 Always know where your settings go
 At the top of the **Output** tab, above _Format_, a small dark box shows the camera your settings are being saved to. It's the same **Camera** field as in the Scene tab, so you can switch cameras right there. The little ⚙️ icon next to it opens the add-on preferences.
 
-<!-- Screenshot: Saving to: Camera -->
+<!-- Screenshot: Active Camera: Camera -->
+
+Next to the field there's an **Output** toggle, kept per camera: turn it off and that camera leaves the Output panel alone (switching to it keeps the current output path, format...). Turn it back on and it stores the current Output settings again.
 
 # ⚙️ Choose what each camera stores
 Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick what you want per camera:
@@ -46,7 +48,7 @@ Everything is on by default: untick what you'd rather keep as a scene setting.
 
 # 💡 Good to know
 - **Cameras bound to timeline markers:** when the markers switch the camera, the resolution and frame rate follow, but the **frame range stays a scene setting** (it would be odd for the timeline to jump while it plays). The Frame Range panel shows a note when this applies.
-- **Linked cameras** (from another `.blend` file) can't be written, so they only **load** what they already store. The label shows them as _linked, read only_.
+- **Linked cameras** (from another `.blend` file) can't be written, so they only **load** what they already store. The box shows them as _linked, read only_.
 - Everything is stored inside each camera, in the `.blend` file. It's still there after you restart Blender, and it travels with the file.
 
 # 🖥️ Render farms & command line
