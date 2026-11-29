@@ -14,8 +14,6 @@
 #     they only load what they already store;
 #   * when cameras are bound to timeline markers, the frame range stays a scene
 #     setting (switching it mid-playback would make no sense).
-# Each camera can also turn the Output group off for itself (use_output): it
-# then neither stores nor loads the Output panel.
 
 import bpy
 
@@ -32,7 +30,7 @@ GROUPS = (
      "Frame start and end. Stays a scene setting while cameras are bound to timeline markers", True),
     ("frame_step", "Frame Step", "Number of frames to skip forward while rendering", True),
     ("output", "Output",
-     "Everything in the Output panel: output path, file format, color depth, compression, "
+     "Everything in the Output panel: its on/off checkbox, output path, file format, color depth, compression, "
      "video encoding, color management...", True),
 )
 # Groups stored as a JSON text instead of numbers.
@@ -102,21 +100,9 @@ def _settings_annotations():
     return ann
 
 
-def _camera_annotations():
-    ann = _settings_annotations()
-    # Per-camera switch for the Output group (icon next to the Active Camera
-    # field): off = this camera leaves the Output panel as it is.
-    ann["use_output"] = bpy.props.BoolProperty(
-        name="Store Output",
-        description="This camera stores and loads the Output panel settings "
-                    "(off: switching to it keeps the current Output settings)",
-        default=True)
-    return ann
-
-
 ACAM_CameraSettings = type("ACAM_CameraSettings", (bpy.types.PropertyGroup,), {
     "__doc__": "The scene settings an object stores while it is the active camera",
-    "__annotations__": _camera_annotations(),
+    "__annotations__": _settings_annotations(),
 })
 
 
@@ -152,13 +138,6 @@ def active_groups(scene, enabled):
     if uses_camera_markers(scene):
         return [g for g in enabled if g != "frame_range"]
     return list(enabled)
-
-
-def camera_groups(cam, groups):
-    """The groups this camera takes part in (Output can be turned off per camera)."""
-    if not cam.active_camera_settings.use_output:
-        return [g for g in groups if g != "output"]
-    return groups
 
 
 def _stored(store, group):
@@ -226,12 +205,12 @@ def sync(scene, enabled, frame_change=False, render_start=False):
             # in case one of its changes was not caught yet.
             prev = bpy.data.objects.get(last) if last else None
             if prev is not None and prev != cam and not is_linked(prev) and not render_start:
-                _save(scene, prev, camera_groups(prev, groups))
+                _save(scene, prev, groups)
             scene.active_camera_settings_last = key
             if cam is not None:
-                changed = _load(scene, cam, camera_groups(cam, groups))
+                changed = _load(scene, cam, groups)
         if cam is not None and not is_linked(cam) and not render_start:
-            _save(scene, cam, camera_groups(cam, groups))  # fills what the camera has never stored
+            _save(scene, cam, groups)  # fills what the camera has never stored
     finally:
         _busy = False
     return changed

@@ -29,8 +29,6 @@ At the top of the **Output** tab, above _Format_, a small dark box shows the cam
 
 <!-- Screenshot: Active Camera: Camera -->
 
-Next to the field there's an **Output** toggle, kept per camera: turn it off and that camera leaves the Output panel alone (switching to it keeps the current output path, format...). Turn it back on and it stores the current Output settings again.
-
 # ⚙️ Choose what each camera stores
 Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick what you want per camera:
 
@@ -40,7 +38,7 @@ Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick wha
 - **Frame Rate**
 - **Frame Range**
 - **Frame Step**
-- **Output**: everything in the Output panel (output path, file format, color depth, compression, video encoding, color management...)
+- **Output**: everything in the Output panel (its on/off checkbox, output path, file format, color depth, compression, video encoding, color management...)
 
 Everything is on by default: untick what you'd rather keep as a scene setting.
 

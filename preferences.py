@@ -48,7 +48,6 @@ def _draw(self, context):
     box = layout.box()
     box.label(text="Good to know", icon="INFO")
     col = box.column(align=True)
-    col.label(text="Output can be turned off per camera, with the icon next to the Active Camera field.")
     col.label(text="Cameras bound to timeline markers: the frame range stays a scene setting.")
     col.label(text="Linked cameras (from another file) can't be written: they only load what they store.")
     col.label(text="Everything is saved in the .blend file, inside each camera.")

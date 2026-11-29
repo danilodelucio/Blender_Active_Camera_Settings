@@ -5,9 +5,9 @@
 |---|---|
 | `__init__.py` | registration, app handlers, message bus subscriptions |
 | `core.py` | per-camera storage (`Object.active_camera_settings`), `sync()` and the marker / linked rules |
-| `snapshot.py` | generic copy of the Output panel (RenderSettings path options + ImageFormatSettings + FFmpegSettings, read from RNA) to / from JSON |
+| `snapshot.py` | generic copy of the Output panel (RenderSettings save_output checkbox + path options + ImageFormatSettings + FFmpegSettings, read from RNA) to / from JSON |
 | `preferences.py` | add-on preferences: which settings each camera stores |
-| `ui.py` | header-less panel at the top of the Output tab (dark box: the scene's Active Camera field + per-camera Output toggle + icon opening the prefs), marker note in Output > Frame Range |
+| `ui.py` | header-less panel at the top of the Output tab (dark box: the scene's Active Camera field + icon opening the prefs), marker note in Output > Frame Range |
 | `build.sh` | validate + build with `blender --command extension build` (`dist/Blender_Active_Camera_Settings-<version>.zip`) + install into the real Blender (flatpak); `--zip` = build only |
 | `tests/run.sh` (local only, git-ignored) | build, install into a throwaway profile (`~/dl-pipeline/local/acam-test`) and run `tests/check.py` headless |
 
@@ -33,8 +33,6 @@
   `core.marker_camera()` finds the camera the markers are about to make active (same rule as Blender).
 - With camera markers, the frame range group is skipped (neither loaded nor saved).
 - Linked objects (`library` or `override_library`) are load-only.
-- `active_camera_settings.use_output` (per camera, default on): off drops the Output group for that camera
-  (`core.camera_groups`), both loading and saving. Turning it back on stores the current Output settings.
 - When a camera switch changes the frame range, a one-shot timer (frame changes / operators are not safe inside
   app handlers) moves the playhead to the first frame if it is outside the new range (one frame change, so heavy
   scenes pay it once, like Shift+Left by hand) and frames every open Timeline (`action.view_all`, like Home).

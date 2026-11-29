@@ -1,8 +1,8 @@
 # What Active Camera Settings adds to the Properties editor:
 #   * a header-less panel at the top of the Output tab (above Format): a dark
-#     box with the scene's Active Camera field (the camera the settings go to,
-#     which can be switched right there), a per-camera Output toggle and a
-#     small icon that opens the add-on preferences;
+#     box with the scene's Active Camera field (the camera the settings go
+#     to, which can be switched right there) and a small icon that
+#     opens the add-on preferences;
 #   * a note in Output > Frame Range while cameras are bound to timeline markers.
 
 import bpy
@@ -30,10 +30,6 @@ class ACAM_PT_active_camera(bpy.types.Panel):
             row.prop(scene, "camera", text="Active Camera (linked, read only)", icon="LINKED")
         else:
             row.prop(scene, "camera", text="Active Camera", icon="CAMERA_DATA")
-        if cam is not None and "output" in enabled_groups(context):
-            sub = row.row(align=True)
-            sub.enabled = not is_linked(cam)
-            sub.prop(cam.active_camera_settings, "use_output", text="", icon="OUTPUT")
         op = row.operator("preferences.addon_show", text="", icon="PREFERENCES", emboss=False)
         op.module = __package__
 

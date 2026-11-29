@@ -8,7 +8,8 @@
 import json
 
 # Output settings that live directly on RenderSettings.
-RENDER_PROPS = ("filepath", "use_file_extension", "use_render_cache", "use_overwrite", "use_placeholder")
+# save_output is the checkbox in the Output panel header.
+RENDER_PROPS = ("save_output", "filepath", "use_file_extension", "use_render_cache", "use_overwrite", "use_placeholder")
 
 # Nested settings that are not worth copying (curves are edited elsewhere).
 SKIP_TYPES = {"CurveMapping"}
