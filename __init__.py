@@ -32,9 +32,21 @@ _owner = object()
 def _sync(scene, frame_change=False):
     changed = core.sync(scene, preferences.enabled_groups(), frame_change)
     if "frame_range" in changed and not bpy.app.background:
-        # Like pressing Home in the Timeline, after the handler returns
-        # (running operators inside app handlers is not safe).
-        bpy.app.timers.register(_fit_timelines, first_interval=0.0)
+        # After the handler returns: changing the frame or running operators
+        # inside app handlers is not safe.
+        name = scene.name
+        bpy.app.timers.register(lambda: _after_range_change(name), first_interval=0.0)
+
+
+def _after_range_change(scene_name):
+    """A camera switch brought a new frame range: move the playhead into it
+    when it is outside (one frame change, like pressing Shift+Left), then
+    frame the range in every open Timeline (like pressing Home)."""
+    scene = bpy.data.scenes.get(scene_name)
+    if scene is not None and not scene.frame_start <= scene.frame_current <= scene.frame_end:
+        scene.frame_current = scene.frame_start
+    _fit_timelines()
+    return None  # run once
 
 
 def _fit_timelines():
@@ -52,7 +64,6 @@ def _fit_timelines():
                     bpy.ops.action.view_all()
             except RuntimeError:
                 pass  # this area can't be framed right now: skip it
-    return None  # run once
 
 
 def _on_property_change(*_args):

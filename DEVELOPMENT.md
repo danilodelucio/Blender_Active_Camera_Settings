@@ -28,8 +28,9 @@
   `core.marker_camera()` finds the camera the markers are about to make active (same rule as Blender).
 - With camera markers, the frame range group is skipped (neither loaded nor saved).
 - Linked objects (`library` or `override_library`) are load-only.
-- When a camera switch changes the frame range, every open Timeline is framed (`action.view_all`, like Home),
-  from a one-shot timer: operators are not safe inside app handlers.
+- When a camera switch changes the frame range, a one-shot timer (frame changes / operators are not safe inside
+  app handlers) moves the playhead to the first frame if it is outside the new range (one frame change, so heavy
+  scenes pay it once, like Shift+Left by hand) and frames every open Timeline (`action.view_all`, like Home).
 
 ## Publishing on extensions.blender.org
 Same steps as B-PASS:

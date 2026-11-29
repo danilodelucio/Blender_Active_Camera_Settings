@@ -20,7 +20,7 @@ Blender keeps the resolution, frame rate and frame range in the **Scene**, so ev
 - Set the resolution, frame rate and frame range in the **Output** tab, as usual;
 - Pick another camera and set its own values.
 
-That's it! Switching back to a camera brings its settings back, and the **Timeline** frames the new range for you (just like pressing `Home`).
+That's it! Switching back to a camera brings its settings back, and the **Timeline** frames the new range for you (just like pressing `Home`). If the playhead is outside the new range, it jumps to its first frame.
 
 A camera that has never stored anything simply keeps the current settings and starts from there.
 
