@@ -25,7 +25,7 @@ That's it! Switching back to a camera brings its settings back, and the **Timeli
 A camera that has never stored anything simply keeps the current settings and starts from there.
 
 # 📷 Always know where your settings go
-At the top of the **Output** tab, above _Format_, a small dark box shows the camera your settings are being saved to. The little ⚙️ icon next to it opens the add-on preferences.
+At the top of the **Output** tab, above _Format_, a small dark box shows the camera your settings are being saved to. It's the same **Camera** field as in the Scene tab, so you can switch cameras right there. The little ⚙️ icon next to it opens the add-on preferences.
 
 <!-- Screenshot: Saving to: Camera -->
 

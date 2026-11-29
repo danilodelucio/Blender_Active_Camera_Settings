@@ -1,7 +1,8 @@
 # What Active Camera Settings adds to the Properties editor:
-#   * a header-less panel at the top of the Output tab (above Format), a dark
-#     box saying which camera the settings go to, with a small icon that opens the add-on
-#     preferences;
+#   * a header-less panel at the top of the Output tab (above Format): a dark
+#     box with the scene's Active Camera field ("Saving to", the camera the
+#     settings go to, which can be switched right there) and a small icon that
+#     opens the add-on preferences;
 #   * a note in Output > Frame Range while cameras are bound to timeline markers.
 
 import bpy
@@ -19,14 +20,16 @@ class ACAM_PT_active_camera(bpy.types.Panel):
     bl_order = -1  # above Format
 
     def draw(self, context):
-        cam = context.scene.camera
+        scene = context.scene
+        cam = scene.camera
         row = self.layout.box().row(align=True)  # dark box: easy to spot
+        # The scene's own Active Camera field: switch cameras right here.
         if cam is None:
-            row.label(text="No active camera", icon="ERROR")
+            row.prop(scene, "camera", text="No active camera", icon="ERROR")
         elif is_linked(cam):
-            row.label(text=f"Loading from: {cam.name} (linked, read only)", icon="LINKED")
+            row.prop(scene, "camera", text="Loading from (linked, read only)", icon="LINKED")
         else:
-            row.label(text=f"Saving to: {cam.name}", icon="CAMERA_DATA")
+            row.prop(scene, "camera", text="Saving to", icon="CAMERA_DATA")
         op = row.operator("preferences.addon_show", text="", icon="PREFERENCES", emboss=False)
         op.module = __package__
 
