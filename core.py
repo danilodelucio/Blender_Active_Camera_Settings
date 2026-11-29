@@ -17,22 +17,30 @@
 
 import bpy
 
+from . import snapshot
+
 # (id, label, description, default): what a camera can store, shown as toggles
 # in the add-on preferences.
 GROUPS = (
     ("resolution", "Resolution", "Resolution X and Y", True),
-    ("percentage", "Resolution %",
-     "Resolution scale. Off by default: it is usually a quick preview setting, not a camera one", False),
+    ("percentage", "Resolution %", "Resolution scale", True),
     ("aspect", "Pixel Aspect", "Pixel aspect X and Y", True),
     ("frame_rate", "Frame Rate", "Frames per second (including custom rates)", True),
     ("frame_range", "Frame Range",
      "Frame start and end. Stays a scene setting while cameras are bound to timeline markers", True),
-    ("frame_step", "Frame Step", "Number of frames to skip forward while rendering", False),
+    ("frame_step", "Frame Step", "Number of frames to skip forward while rendering", True),
+    ("output", "Output",
+     "Everything in the Output panel: output path, file format, color depth, compression, "
+     "video encoding, color management...", True),
 )
+# Groups stored as a JSON text instead of numbers.
+TEXT_GROUPS = {"output"}
 GROUP_IDS = tuple(g[0] for g in GROUPS)
 
 
 def _read(scene, group):
+    if group == "output":
+        return snapshot.capture_output(scene)
     r = scene.render
     if group == "resolution":
         return (r.resolution_x, r.resolution_y)
@@ -50,6 +58,9 @@ def _read(scene, group):
 
 
 def _write(scene, group, values):
+    if group == "output":
+        snapshot.apply_output(scene, values)
+        return
     r = scene.render
     if group == "resolution":
         r.resolution_x, r.resolution_y = int(round(values[0])), int(round(values[1]))
@@ -82,7 +93,10 @@ def _settings_annotations():
     ann = {}
     for gid, label, _desc, _default in GROUPS:
         ann["has_" + gid] = bpy.props.BoolProperty(name="Has " + label, options={"HIDDEN"})
-        ann[gid] = bpy.props.FloatVectorProperty(name=label, size=2, options={"HIDDEN"})
+        if gid in TEXT_GROUPS:
+            ann[gid] = bpy.props.StringProperty(name=label, options={"HIDDEN"})
+        else:
+            ann[gid] = bpy.props.FloatVectorProperty(name=label, size=2, options={"HIDDEN"})
     return ann
 
 
@@ -126,15 +140,26 @@ def active_groups(scene, enabled):
     return list(enabled)
 
 
+def _stored(store, group):
+    value = getattr(store, group)
+    return value if group in TEXT_GROUPS else tuple(value)
+
+
+def _differs(group, stored, current):
+    if group in TEXT_GROUPS:
+        return stored != current
+    return not _same(stored[:len(current)], current)
+
+
 def _load(scene, cam, groups):
     """Load what the camera stored; returns the groups that changed the scene."""
     store = cam.active_camera_settings
     changed = []
     for g in groups:
         if getattr(store, "has_" + g):
-            values = tuple(getattr(store, g))
-            if not _same(values[:len(_read(scene, g))], _read(scene, g)):
-                _write(scene, g, values)
+            stored = _stored(store, g)
+            if _differs(g, stored, _read(scene, g)):
+                _write(scene, g, stored)
                 changed.append(g)
     return changed
 
@@ -142,10 +167,10 @@ def _load(scene, cam, groups):
 def _save(scene, cam, groups):
     store = cam.active_camera_settings
     for g in groups:
-        values = _read(scene, g)
-        if getattr(store, "has_" + g) and _same(tuple(getattr(store, g))[:len(values)], values):
+        current = _read(scene, g)
+        if getattr(store, "has_" + g) and not _differs(g, _stored(store, g), current):
             continue  # nothing changed: no write, no extra update
-        setattr(store, g, (values + (0.0,))[:2])
+        setattr(store, g, current if g in TEXT_GROUPS else (current + (0.0,))[:2])
         setattr(store, "has_" + g, True)
 
 
@@ -153,11 +178,14 @@ _rendering = False
 _busy = False
 
 
-def sync(scene, enabled, frame_change=False):
+def sync(scene, enabled, frame_change=False, render_start=False):
     """Bring the scene and its active camera in line (see the top of the file).
     Safe to call any number of times: it only writes what differs.
     On frame changes, the camera the markers are about to make active wins.
-    Returns the groups a camera switch changed in the scene (else empty)."""
+    Returns the groups a camera switch changed in the scene (else empty).
+    render_start: a render is starting (maybe from a farm / the command line,
+    right after a script picked the camera): only load, and never the Output
+    group, since the farm sets its own output path and format (-o / -F)."""
     global _busy
     if _busy or _rendering or scene is None:
         return []
@@ -168,12 +196,20 @@ def sync(scene, enabled, frame_change=False):
         if frame_change:
             cam = marker_camera(scene) or cam
         groups = active_groups(scene, enabled)
+        if render_start:
+            groups = [g for g in groups if g != "output"]
         key = cam.name_full if cam is not None else ""
-        if scene.active_camera_settings_last != key:
+        last = scene.active_camera_settings_last
+        if last != key:
+            # Safety net: store the scene into the camera we are leaving first,
+            # in case one of its changes was not caught yet.
+            prev = bpy.data.objects.get(last) if last else None
+            if prev is not None and prev != cam and not is_linked(prev) and not render_start:
+                _save(scene, prev, groups)
             scene.active_camera_settings_last = key
             if cam is not None:
                 changed = _load(scene, cam, groups)
-        if cam is not None and not is_linked(cam):
+        if cam is not None and not is_linked(cam) and not render_start:
             _save(scene, cam, groups)  # fills what the camera has never stored
     finally:
         _busy = False

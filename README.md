@@ -3,7 +3,7 @@
 
 <!-- Cover image -->
 
-<br>✅ Resolution, frame rate and frame range stored **per camera**;
+<br>✅ Resolution, frame rate, frame range and **Output** settings stored **per camera**;
 <br>✅ Switch the **Active Camera** and the scene settings follow;
 <br>✅ Nothing to click: changes are saved into the active camera as you make them;
 <br>✅ Set up once in the Preferences, no extra panels;
@@ -33,11 +33,14 @@ At the top of the **Output** tab, above _Format_, a small label shows the camera
 Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick what you want per camera:
 
 - **Resolution** (X and Y)
-- **Resolution %** (off by default: it's usually a quick preview setting)
+- **Resolution %**
 - **Pixel Aspect**
 - **Frame Rate**
 - **Frame Range**
-- **Frame Step** (off by default)
+- **Frame Step**
+- **Output**: everything in the Output panel (output path, file format, color depth, compression, video encoding, color management...)
+
+Everything is on by default: untick what you'd rather keep as a scene setting.
 
 <!-- Screenshot: Preferences -->
 
@@ -50,6 +53,7 @@ Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick wha
 The settings live inside each camera, so the computer that renders needs **Active Camera Settings** installed to switch them.
 
 - **Add-on installed on the farm** (or your terminal): pick any camera and the render uses its own resolution, pixel aspect and frame rate.
+- **Output path and format:** the farm (or `-o` / `-F` in the terminal) always decides where the files go. Each camera's **Output** settings are applied when you switch cameras inside Blender, never when a render starts, so they can't override the farm's own output.
 - **Add-on not installed:** Blender renders with the settings of the camera that was active when you saved the file. So before sending, make the camera you want to render the **Active Camera** and save (one file per camera if you need several).
 
 When rendering from the terminal with a script that picks the camera, add `bpy.context.view_layer.update()` right after it, so the **frame range** follows too (the resolution and frame rate follow either way):

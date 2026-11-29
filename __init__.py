@@ -11,26 +11,28 @@ from . import core, preferences, ui
 
 _classes = (*core.classes, *preferences.classes, *ui.classes)
 
-# Properties edited in the UI that should reach the camera right away
+# What the UI can edit that should reach the camera right away
 # (the depsgraph / frame handlers below catch everything else).
 _WATCHED = (
     (bpy.types.Scene, "camera"),
     (bpy.types.Scene, "frame_start"),
     (bpy.types.Scene, "frame_end"),
     (bpy.types.Scene, "frame_step"),
-    (bpy.types.RenderSettings, "resolution_x"),
-    (bpy.types.RenderSettings, "resolution_y"),
-    (bpy.types.RenderSettings, "resolution_percentage"),
-    (bpy.types.RenderSettings, "pixel_aspect_x"),
-    (bpy.types.RenderSettings, "pixel_aspect_y"),
-    (bpy.types.RenderSettings, "fps"),
-    (bpy.types.RenderSettings, "fps_base"),
+    # Whole types: any of their options (resolution, frame rate, output path,
+    # file format, encoding, color management...).
+    bpy.types.RenderSettings,
+    bpy.types.ImageFormatSettings,
+    bpy.types.FFmpegSettings,
+    bpy.types.ColorManagedViewSettings,
+    bpy.types.ColorManagedDisplaySettings,
+    bpy.types.ColorManagedInputColorspaceSettings,
+    bpy.types.Stereo3dFormat,
 )
 _owner = object()
 
 
-def _sync(scene, frame_change=False):
-    changed = core.sync(scene, preferences.enabled_groups(), frame_change)
+def _sync(scene, frame_change=False, render_start=False):
+    changed = core.sync(scene, preferences.enabled_groups(), frame_change, render_start)
     if "frame_range" in changed and not bpy.app.background:
         # After the handler returns: changing the frame or running operators
         # inside app handlers is not safe.
@@ -101,8 +103,9 @@ def _on_load(*_args):
 def _on_render_start(scene, *_args):
     # Renders started from a script or the command line (render farms) can set
     # scene.camera right before rendering, with no update in between: sync once
-    # here so the render uses that camera's settings, then pause until it ends.
-    _sync(scene)
+    # here so the render uses that camera's settings (but not its Output: the
+    # farm decides where files go), then pause until it ends.
+    _sync(scene, render_start=True)
     core.set_rendering(True)
 
 
