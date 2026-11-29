@@ -11,7 +11,7 @@
 <br>✅ Saved in your `.blend` file;
 <br>✅ Free and open source, for personal **and commercial** work.
 
-<!-- GIF: switching cameras -->
+<img width="2177" height="921" alt="Screencast_20261129_170852" src="https://github.com/user-attachments/assets/913485e6-c333-457c-ae48-a01932e48733" />
 
 # 🎥 How it works
 Blender keeps the resolution, frame rate and frame range in the **Scene**, so every camera shares them. **Active Camera Settings** gives each camera its own:
