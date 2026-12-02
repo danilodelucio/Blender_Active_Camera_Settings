@@ -1,7 +1,7 @@
 # Active Camera Settings
 ### Your camera settings, stored in each camera
 
-<!-- Cover image -->
+<img width="1920" height="822" alt="Blender Active Camera Settings - cover v2" src="https://github.com/user-attachments/assets/9f661c22-42ee-4a83-b67d-98e3578b8810" />
 
 <br>✅ Resolution, frame rate, frame range and **Output** settings stored **per camera**;
 <br>✅ Switch the **Active Camera** and the scene settings follow;
