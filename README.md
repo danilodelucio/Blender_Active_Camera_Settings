@@ -1,6 +1,13 @@
 # Active Camera Settings
 ### Your camera settings, stored in each camera
 
+[![Blender 4.2+](https://img.shields.io/badge/Blender-4.2%2B-E87D0D?logo=blender&logoColor=white)](https://www.blender.org/download/)
+[![Release](https://img.shields.io/github/v/release/danilodelucio/Blender_Active_Camera_Settings?label=release&color=blue)](https://github.com/danilodelucio/Blender_Active_Camera_Settings/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/danilodelucio/Blender_Active_Camera_Settings/total?color=brightgreen)](https://github.com/danilodelucio/Blender_Active_Camera_Settings/releases)
+[![Any render engine](https://img.shields.io/badge/render%20engine-any-5A5A5A)](#-blender-compatibility)
+[![License: GPL-3.0](https://img.shields.io/github/license/danilodelucio/Blender_Active_Camera_Settings?color=lightgrey)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/danilodelucio/Blender_Active_Camera_Settings?color=yellow)](https://github.com/danilodelucio/Blender_Active_Camera_Settings/stargazers)
+
 <img width="1920" height="822" alt="Blender Active Camera Settings - cover v4" src="https://github.com/user-attachments/assets/7d4215d9-a648-441a-b46b-42915c39f6e7" />
 
 <br>✅ Resolution, frame rate, frame range and **Output** settings stored **per camera**;

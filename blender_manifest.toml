@@ -3,7 +3,7 @@ schema_version = "1.0.0"
 id = "active_camera_settings"
 version = "0.1.0"
 name = "Active Camera Settings"
-tagline = "Resolution, frame rate and frame range stored per camera"
+tagline = "Resolution, frame rate, range and output stored per camera"
 maintainer = "Danilo de Lucio"
 type = "add-on"
 
