@@ -1,7 +1,7 @@
 # Active Camera Settings
 ### Your camera settings, stored in each camera
 
-<img width="1920" height="822" alt="Blender Active Camera Settings - cover v2" src="https://github.com/user-attachments/assets/9f661c22-42ee-4a83-b67d-98e3578b8810" />
+<img width="1920" height="1080" alt="Blender Active Camera Settings - cover v3" src="https://github.com/user-attachments/assets/e2c09322-6f8d-4ac9-905e-0f6d3476b454" />
 
 <br>✅ Resolution, frame rate, frame range and **Output** settings stored **per camera**;
 <br>✅ Switch the **Active Camera** and the scene settings follow;
@@ -11,7 +11,7 @@
 <br>✅ Saved in your `.blend` file;
 <br>✅ Free and open source, for personal **and commercial** work.
 
-<img width="2177" height="921" alt="Screencast_20261129_170852" src="https://github.com/user-attachments/assets/913485e6-c333-457c-ae48-a01932e48733" />
+<img width="1920" height="1080" alt="Blender Active Camera Settings - artwork (Stored Settings per Camera) v1" src="https://github.com/user-attachments/assets/166b70cc-a371-41ee-82b0-406e86ebac18" />
 
 # 🎥 How it works
 Blender keeps the resolution, frame rate and frame range in the **Scene**, so every camera shares them. **Active Camera Settings** gives each camera its own:
@@ -22,7 +22,9 @@ Blender keeps the resolution, frame rate and frame range in the **Scene**, so ev
 
 That's it! Switching back to a camera brings its settings back, and the **Timeline** frames the new range for you (just like pressing `Home`). If the playhead is outside the new range, it jumps to its first frame.
 
-A camera that has never stored anything simply keeps the current settings and starts from there.
+<img width="2177" height="921" alt="Screencast_20261129_170852" src="https://github.com/user-attachments/assets/913485e6-c333-457c-ae48-a01932e48733" />
+
+> _A camera that has never stored anything simply keeps the current settings and starts from there._
 
 # 📷 Always know where your settings go
 
