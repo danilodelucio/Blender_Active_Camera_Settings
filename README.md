@@ -48,8 +48,6 @@ Go to _Edit → Preferences → Add-ons → Active Camera Settings_ and tick wha
 
 > _Everything is on by default: untick what you'd rather keep as a scene setting._
 
-<!-- Screenshot: Preferences -->
-
 # 💡 Good to know
 - **Cameras bound to timeline markers:** when the markers switch the camera, the resolution and frame rate follow, but the **frame range stays a scene setting** (it would be odd for the timeline to jump while it plays). The Frame Range panel shows a note when this applies.
 - **Linked cameras** (from another `.blend` file) can't be written, so they only **load** what they already store. The box shows them as _linked, read only_.
@@ -72,7 +70,32 @@ blender -b shot.blend --python-expr "import bpy; bpy.context.scene.camera = bpy.
 - **Active Camera Settings** was developed in **Blender 5.3** and works with **Blender 4.2 or newer**.
 
 # 📥 Download & Install
-<!-- Get Extensions instructions once it's published -->
+There are two ways to install **Active Camera Settings**. Pick the one you like best:
+
+<details>
+<summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
+<br>
+
+> _**Active Camera Settings** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/active_camera_settings/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Download Zip** for now. Thanks for your patience!_
+
+</details>
+
+<details>
+<summary><b>📦 Download Zip</b></summary>
+<br>
+
+- ⬇️ [**Download Active Camera Settings**](https://github.com/danilodelucio/Blender_Active_Camera_Settings/releases/download/v0.1.0/Blender_Active_Camera_Settings-0.1.0.zip);
+- In Blender, go to _Edit → Preferences → Add-ons_;
+- Click the **⌄** menu at the top right and choose **Install from Disk...**;
+- Select the `.zip` you downloaded (no need to unzip it).
+
+> _Installed this way, Blender won't update it for you. Come back here for new versions, or switch to **Option 1** once it's approved._
+
+</details>
+
+Now open the **Output** properties tab and look for the **Active Camera** box above _Format_.
+
+Enjoy!
 
 # 📜 License
 
