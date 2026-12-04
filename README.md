@@ -93,6 +93,9 @@ There are two ways to install **Active Camera Settings**. Pick the one you like 
 - Tick **Check for Updates on Startup** and click **Create**;
 - Search for **Active Camera Settings** and click **Install**.
 
+<img width="372" height="266" alt="image" src="https://github.com/user-attachments/assets/0c5301d7-7126-4c9d-93f7-b0fbbfedd74d" />
+<img width="394" height="247" alt="image" src="https://github.com/user-attachments/assets/e55182d0-8db3-4f4c-bf22-493be2027119" />
+
 > _This is the recommended way: Blender will let you know when a new version is out, and you can update it from the same place. Adding the repository installs nothing by itself, it only makes my add-ons available to search and install._
 
 </details>
@@ -111,6 +114,8 @@ There are two ways to install **Active Camera Settings**. Pick the one you like 
 </details>
 
 Now open the **Output** properties tab and look for the **Active Camera** box above _Format_.
+
+<img width="460" height="265" alt="image" src="https://github.com/user-attachments/assets/615cd5c3-48ae-4d99-b452-c0bf4d05ce95" />
 
 Enjoy!
 
