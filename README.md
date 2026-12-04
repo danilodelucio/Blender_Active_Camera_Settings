@@ -79,10 +79,21 @@ blender -b shot.blend --python-expr "import bpy; bpy.context.scene.camera = bpy.
 There are two ways to install **Active Camera Settings**. Pick the one you like best:
 
 <details>
-<summary><b>🧩 Blender Extensions (inside Blender)</b></summary>
+<summary><b>🧩 Get Extensions (inside Blender)</b></summary>
 <br>
 
-> _**Active Camera Settings** has been submitted to Blender Extensions and is [waiting for review](https://extensions.blender.org/approval-queue/active_camera_settings/). Until it's approved, it won't show up in **Get Extensions** yet, so use **Download Zip** for now. Thanks for your patience!_
+**Active Camera Settings** is available from [my own extensions repository](https://danilodelucio.github.io/blender-extensions/). Add it to Blender once and install right from **Get Extensions**:
+
+- Go to _Edit → Preferences → Get Extensions_;
+- Open the **Repositories** menu (top right) and click **+ → Add Remote Repository**;
+- Paste this URL:
+  ```
+  https://danilodelucio.github.io/blender-extensions/index.json
+  ```
+- Tick **Check for Updates on Startup** and click **Create**;
+- Search for **Active Camera Settings** and click **Install**.
+
+> _This is the recommended way: Blender will let you know when a new version is out, and you can update it from the same place. Adding the repository installs nothing by itself, it only makes my add-ons available to search and install._
 
 </details>
 
@@ -95,7 +106,7 @@ There are two ways to install **Active Camera Settings**. Pick the one you like 
 - Click the **⌄** menu at the top right and choose **Install from Disk...**;
 - Select the `.zip` you downloaded (no need to unzip it).
 
-> _Installed this way, Blender won't update it for you. Come back here for new versions, or switch to **Option 1** once it's approved._
+> _Installed this way, Blender won't update it for you. Come back here for new versions, or switch to **Get Extensions** to get updates automatically._
 
 </details>
 
