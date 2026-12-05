@@ -20,4 +20,6 @@ blender --command extension build --source-dir "$PWD" --output-filepath "$PWD/$z
 blender --command extension validate "$PWD/$zip"
 echo "built $zip"
 [[ ${1:-} == --zip ]] && exit 0
-blender --command extension install-file -r user_default "$PWD/$zip" --enable
+# Install with the user's OWN preferences loaded (no --factory-startup): enabling
+# saves the preferences, and from a factory startup that would overwrite them.
+flatpak run --command=blender org.blender.Blender -b --command extension install-file -r user_default "$PWD/$zip" --enable
